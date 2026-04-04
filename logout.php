@@ -1,0 +1,1 @@
+<?php require_once 'init/init.php'; logout(); redirect('login.php'); 

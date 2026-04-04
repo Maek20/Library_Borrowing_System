@@ -1,0 +1,158 @@
+/* ===== Library Management System — Custom Styles (Bootstrap 5) ===== */
+:root {
+    --primary:      #1a237e;
+    --primary-soft: #3949ab;
+    --accent:       #00695c;
+    --accent-soft:  #00897b;
+    --sidebar-w:    248px;
+    --topbar-h:     58px;
+}
+
+/* ── Global ── */
+body { font-family:'Segoe UI', system-ui, sans-serif; background:#f0f2f5; }
+
+/* ── Admin Sidebar ── */
+.sidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 300;
+    background: linear-gradient(175deg, var(--primary) 0%, var(--primary-soft) 100%);
+    box-shadow: 3px 0 16px rgba(0,0,0,.18);
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-brand {
+    padding: 18px 20px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #fff;
+    background: rgba(0,0,0,.22);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    letter-spacing: .3px;
+}
+.sidebar-brand i { color: #ffd740; margin-right: 8px; }
+.sidebar-section {
+    color: rgba(255,255,255,.38);
+    font-size: .65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 14px 20px 4px;
+}
+.sidebar .nav-link {
+    color: rgba(255,255,255,.72);
+    padding: 10px 20px;
+    border-left: 3px solid transparent;
+    transition: all .15s;
+    font-size: .88rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 0;
+}
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    color: #fff;
+    background: rgba(255,255,255,.1);
+    border-left-color: #ffd740;
+}
+.sidebar .nav-link i { width: 18px; text-align: center; font-size: .95rem; }
+
+/* ── Admin Main Area ── */
+.main-content { margin-left: var(--sidebar-w); }
+.topbar {
+    height: var(--topbar-h);
+    background: #fff;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 8px rgba(0,0,0,.08);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+}
+.topbar .page-title { font-size: 1rem; font-weight: 700; color: var(--primary); margin: 0; }
+.content-area { padding: 24px; }
+
+/* ── Cards ── */
+.card { border: none; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.07); }
+.card-header {
+    background: #fff !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+    padding: 14px 20px;
+}
+
+/* ── Stat Cards ── */
+.stat-card {
+    border-radius: 12px;
+    color: #fff;
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform .2s;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card .num  { font-size: 2rem; font-weight: 700; line-height: 1; }
+.stat-card .lbl  { font-size: .8rem; opacity: .85; margin-top: 5px; }
+.stat-card .icon { font-size: 2.4rem; opacity: .5; }
+
+/* ── Tables ── */
+.table thead th {
+    background: #f8f9fa !important;
+    font-weight: 600;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #6c757d;
+    border-bottom: 2px solid #dee2e6 !important;
+    white-space: nowrap;
+}
+
+/* ── Status Badges ── */
+.badge-active   { background:#d1e7dd; color:#0a3622; padding:4px 11px; border-radius:20px; font-size:.75rem; font-weight:600; }
+.badge-blocked  { background:#f8d7da; color:#58151c; padding:4px 11px; border-radius:20px; font-size:.75rem; font-weight:600; }
+.badge-issued   { background:#cfe2ff; color:#084298; padding:4px 11px; border-radius:20px; font-size:.75rem; font-weight:600; }
+.badge-returned { background:#d1e7dd; color:#0a3622; padding:4px 11px; border-radius:20px; font-size:.75rem; font-weight:600; }
+.badge-overdue  { background:#f8d7da; color:#58151c; padding:4px 11px; border-radius:20px; font-size:.75rem; font-weight:600; }
+
+/* ── Buttons ── */
+.btn-primary   { background:var(--primary)!important; border-color:var(--primary)!important; }
+.btn-primary:hover  { background:var(--primary-soft)!important; }
+.btn-success   { background:var(--accent)!important; border-color:var(--accent)!important; }
+.btn-success:hover  { background:var(--accent-soft)!important; }
+
+/* ── Forms ── */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 .2rem rgba(26,35,126,.14);
+}
+.form-label { font-weight: 600; font-size: .875rem; color: #444; }
+
+/* ── Student Navbar ── */
+.student-navbar {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-soft) 100%) !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,.18);
+}
+.student-navbar .navbar-brand { font-weight: 700; color: #fff !important; }
+.student-navbar .nav-link {
+    color: rgba(255,255,255,.82) !important;
+    border-radius: 6px;
+    padding: 6px 12px !important;
+    transition: .15s;
+}
+.student-navbar .nav-link:hover,
+.student-navbar .nav-link.active { color: #fff !important; background: rgba(255,255,255,.15) !important; }
+.student-area { padding: 26px 20px; }
+
+/* ── Alerts ── */
+.alert { border-radius: 10px; }
+
+/* ── Input groups ── */
+.input-group-text { background: #f8f9fa; color: #6c757d; }
