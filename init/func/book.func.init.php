@@ -1,7 +1,8 @@
 <?php
 // ── Book functions ────────────────────────────────────────────
 
-function getAllBooks(mysqli $db, string $search = '', int $categoryId = 0): array {
+function getAllBooks(mysqli $db, string $search = '', int $categoryId = 0): array
+{
     $sql = "SELECT b.*, c.name AS category_name
             FROM tbl_books b
             JOIN tbl_categories c ON c.id = b.category_id
@@ -33,7 +34,8 @@ function getAllBooks(mysqli $db, string $search = '', int $categoryId = 0): arra
     return $rows;
 }
 
-function getBookById(mysqli $db, int $id): ?object {
+function getBookById(mysqli $db, int $id): ?object
+{
     $query = $db->prepare(
         "SELECT b.*, c.name AS category_name
          FROM tbl_books b
@@ -47,7 +49,8 @@ function getBookById(mysqli $db, int $id): ?object {
     return $row ?: null;
 }
 
-function createBook(mysqli $db, array $d): array {
+function createBook(mysqli $db, array $d): array
+{
     // Check unique book_id
     $query = $db->prepare("SELECT id FROM tbl_books WHERE book_id = ?");
     $query->bind_param('s', $d['book_id']);
@@ -79,7 +82,8 @@ function createBook(mysqli $db, array $d): array {
     return ['ok' => true, 'msg' => 'Book added successfully.'];
 }
 
-function updateBook(mysqli $db, int $id, array $d): array {
+function updateBook(mysqli $db, int $id, array $d): array
+{
     $b = getBookById($db, $id);
     if (!$b) return ['ok' => false, 'msg' => 'Book not found.'];
 
@@ -87,16 +91,6 @@ function updateBook(mysqli $db, int $id, array $d): array {
     $catId    = (int)$d['category_id'];
     $qty      = (int)$d['quantity'];
 
-    $query = $db->prepare("SELECT id FROM tbl_books WHERE title = ?");
-    $query->bind_param('s', $d['title']);
-    $query->execute();
-
-    if ($query->get_result()->num_rows > 0) {
-        $query->close();
-        return ['ok' => false, 'msg' => 'Book title already exists.'];
-    }
-    $query->close();
-    
     $query = $db->prepare(
         "UPDATE tbl_books SET title=?, author=?, category_id=?, isbn=?, quantity=?, available=? WHERE id=?"
     );
@@ -106,7 +100,8 @@ function updateBook(mysqli $db, int $id, array $d): array {
     return ['ok' => true, 'msg' => 'Book updated successfully.'];
 }
 
-function deleteBook(mysqli $db, int $id): array {
+function deleteBook(mysqli $db, int $id): array
+{
     $b = getBookById($db, $id);
     if (!$b) return ['ok' => false, 'msg' => 'Book not found.'];
 
@@ -126,11 +121,13 @@ function deleteBook(mysqli $db, int $id): array {
     return ['ok' => true, 'msg' => 'Book deleted.'];
 }
 
-function getCategories(mysqli $db): array {
+function getCategories(mysqli $db): array
+{
     return $db->query("SELECT * FROM tbl_categories ORDER BY name")->fetch_all(MYSQLI_ASSOC);
 }
 
-function bookStats(mysqli $db): object {
+function bookStats(mysqli $db): object
+{
     $total = $db->query("SELECT COUNT(*) AS n FROM tbl_books")->fetch_object()->n;
     $avail = $db->query("SELECT COALESCE(SUM(available),0) AS n FROM tbl_books")->fetch_object()->n;
     return (object)['total' => $total, 'available' => $avail];

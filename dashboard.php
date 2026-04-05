@@ -38,7 +38,7 @@ include 'includes/navbar.inc.php';
             ['Total Books',      $books->total,                  'bi-book',                 'linear-gradient(135deg,#1a237e,#3949ab)'],
             ['Available Books',  $books->available,              'bi-check-circle',         'linear-gradient(135deg,#00695c,#00897b)'],
             ['Active Students',  $studs->active,                 'bi-person-graduation',    'linear-gradient(135deg,#e65100,#f57c00)'],
-            ['Currently Issued', $issues->issued,                'bi-hand-index-thumb',     'linear-gradient(135deg,#4a148c,#7b1fa2)'],
+            ['Currently Borrow', $issues->issued,                'bi-hand-index-thumb',     'linear-gradient(135deg,#4a148c,#7b1fa2)'],
             ['Overdue Books',    $issues->overdue,               'bi-exclamation-triangle', 'linear-gradient(135deg,#b71c1c,#c62828)'],
             ['Total Fines ($)',  number_format($issues->fines, 2), 'bi-currency-dollar',      'linear-gradient(135deg,#1b5e20,#388e3c)'],
         ];
